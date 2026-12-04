@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Cross-Compile & Publish Binaries
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: true
+
+      - name: Verify go vet and unit test suite
+        run: |
+          go vet ./...
+          go test -count=1 ./...
+
+      - name: Build standalone cross-platform binaries
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          mkdir -p dist
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/sort-windows-amd64.exe ./cmd/sort
+          GOOS=windows GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o dist/sort-windows-arm64.exe ./cmd/sort
+          GOOS=linux   GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/sort-linux-amd64       ./cmd/sort
+          GOOS=linux   GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o dist/sort-linux-arm64       ./cmd/sort
+          GOOS=darwin  GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o dist/sort-darwin-arm64      ./cmd/sort
+          GOOS=darwin  GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/sort-darwin-amd64      ./cmd/sort
+          cd dist && sha256sum * > checksums-sha256.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/sort-windows-amd64.exe
+            dist/sort-windows-arm64.exe
+            dist/sort-linux-amd64
+            dist/sort-linux-arm64
+            dist/sort-darwin-arm64
+            dist/sort-darwin-amd64
+            dist/checksums-sha256.txt
