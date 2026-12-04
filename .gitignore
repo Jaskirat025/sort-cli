@@ -1,0 +1,22 @@
+# Compiled binaries & build artifacts
+/sort
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+dist/
+bin/
+
+# Runtime journals & duplicate quarantine
+.sort_history/
+_SORT_Duplicates/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
