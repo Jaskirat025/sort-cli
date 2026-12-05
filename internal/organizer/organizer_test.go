@@ -20,7 +20,7 @@ func TestBuildPlanDryRunApplyAndFullUndoRoundtrip(t *testing.T) {
 	mustWriteOrgFile(t, filepath.Join(sandbox, "setup.msi"), "msi-installer")
 
 	// Protected repository inside chaotic folder — MUST remain 100% untouched!
-	repoDir := filepath.Join(sandbox, "mlh-project")
+	repoDir := filepath.Join(sandbox, "backend-project")
 	if err := os.MkdirAll(filepath.Join(repoDir, ".git"), 0o755); err != nil {
 		t.Fatalf("mkdir .git: %v", err)
 	}
@@ -32,8 +32,8 @@ func TestBuildPlanDryRunApplyAndFullUndoRoundtrip(t *testing.T) {
 	if err != nil {
 		t.Fatalf("BuildPlan: %v", err)
 	}
-	if len(plan.Protected) != 1 || plan.Protected[0].RelPath != "mlh-project" {
-		t.Fatalf("expected mlh-project protected, got %+v", plan.Protected)
+	if len(plan.Protected) != 1 || plan.Protected[0].RelPath != "backend-project" {
+		t.Fatalf("expected backend-project protected, got %+v", plan.Protected)
 	}
 	if len(plan.Moves) != 5 {
 		t.Fatalf("expected 5 moves planned, got %d: %+v", len(plan.Moves), plan.Moves)

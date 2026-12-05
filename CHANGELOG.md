@@ -2,6 +2,11 @@
 
 All notable changes to **S.O.R.T.** are documented in this file.
 
+## [1.2.0] - 2026-12-05
+
+### Added
+- **Native Win32 Desktop Executable (`SORT-Studio-windows-amd64.exe`):** True standalone Windows desktop window (`-H=windowsgui`, zero external browser, zero terminal window, zero network ports), complete with native Windows 11 Explorer Folder Picker (`IFileOpenDialog`), HiDPI `PerMonitorV2` manifest, custom application icon, Light/Dark themes, and 1-Click Safe Demo Sandbox.
+
 ## [1.1.0] - 2026-12-05
 
 ### Added
@@ -22,4 +27,3 @@ All notable changes to **S.O.R.T.** are documented in this file.
 - **Transactional Disk Undo (`internal/undo`):** Atomic JSON session journals in `.sort_history/` and LIFO reverse rollback with conflict protection.
 - **Local Full-Text Search (`internal/search`):** Instant filename + UTF-8 content search with binary stream detection and `--ext`, `--min-size`, `--max-size` filters.
 - **Terminal HUD (`internal/ui`):** Full-screen Bubble Tea + Lip Gloss interface in *Industrial Telemetry Dark* (60-30-10).
-- **Optional Telemetry (`internal/metrics`):** Offline-safe `--sync-metrics` flag for Tiger Data / PostgreSQL hypertables via `TIGER_DB_URL`.

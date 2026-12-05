@@ -12,19 +12,19 @@ func TestSearchFindsFilenameAndContentMatchesWhileSkippingBinaries(t *testing.T)
 	sandbox := t.TempDir()
 
 	// Content match in .sql and .go
-	writeSearchFile(t, filepath.Join(sandbox, "db", "schema.sql"), []byte("CREATE TABLE users (\n  id SERIAL PRIMARY KEY,\n  tiger_token TEXT NOT NULL\n);\n"))
-	writeSearchFile(t, filepath.Join(sandbox, "app", "config.go"), []byte("package app\n// Tiger_Token configuration loader\n"))
+	writeSearchFile(t, filepath.Join(sandbox, "db", "schema.sql"), []byte("CREATE TABLE users (\n  id SERIAL PRIMARY KEY,\n  auth_token TEXT NOT NULL\n);\n"))
+	writeSearchFile(t, filepath.Join(sandbox, "app", "config.go"), []byte("package app\n// Auth_Token configuration loader\n"))
 
 	// Filename match on binary PDF (content is binary with NUL byte -> content skipped, filename matched!)
-	writeSearchFile(t, filepath.Join(sandbox, "tiger_token_guide.pdf"), []byte("%PDF-1.5\x00\x01\x02tiger_token_binary_payload"))
+	writeSearchFile(t, filepath.Join(sandbox, "auth_token_guide.pdf"), []byte("%PDF-1.5\x00\x01\x02auth_token_binary_payload"))
 
 	// Disguised binary file with .txt extension containing NUL bytes -> must be skipped safely!
-	writeSearchFile(t, filepath.Join(sandbox, "corrupted.txt"), []byte("header\x00tiger_token\x00binary"))
+	writeSearchFile(t, filepath.Join(sandbox, "corrupted.txt"), []byte("header\x00auth_token\x00binary"))
 
 	// node_modules bloat -> must be ignored automatically!
-	writeSearchFile(t, filepath.Join(sandbox, "node_modules", "pkg", "index.js"), []byte("const tiger_token = 1;"))
+	writeSearchFile(t, filepath.Join(sandbox, "node_modules", "pkg", "index.js"), []byte("const auth_token = 1;"))
 
-	res, err := Search(context.Background(), sandbox, DefaultOptions("tiger_token"))
+	res, err := Search(context.Background(), sandbox, DefaultOptions("auth_token"))
 	if err != nil {
 		t.Fatalf("Search failed: %v", err)
 	}
@@ -33,12 +33,12 @@ func TestSearchFindsFilenameAndContentMatchesWhileSkippingBinaries(t *testing.T)
 		t.Fatalf("expected 1 disguised binary .txt skipped, got %d", res.SkippedBinary)
 	}
 
-	// Expect 1 filename match (tiger_token_guide.pdf) + 2 content matches (config.go, schema.sql) = 3 hits
+	// Expect 1 filename match (auth_token_guide.pdf) + 2 content matches (config.go, schema.sql) = 3 hits
 	if len(res.Hits) != 3 {
 		t.Fatalf("expected 3 hits, got %d: %+v", len(res.Hits), res.Hits)
 	}
 
-	if res.Hits[0].MatchType != "filename" || res.Hits[0].Name != "tiger_token_guide.pdf" {
+	if res.Hits[0].MatchType != "filename" || res.Hits[0].Name != "auth_token_guide.pdf" {
 		t.Fatalf("expected filename match first, got %+v", res.Hits[0])
 	}
 
@@ -49,7 +49,7 @@ func TestSearchFindsFilenameAndContentMatchesWhileSkippingBinaries(t *testing.T)
 			if h.Line != 3 {
 				t.Fatalf("expected match on line 3 of schema.sql, got line %d", h.Line)
 			}
-			if !strings.Contains(h.Snippet, "tiger_token TEXT NOT NULL") {
+			if !strings.Contains(h.Snippet, "auth_token TEXT NOT NULL") {
 				t.Fatalf("unexpected snippet: %q", h.Snippet)
 			}
 		}

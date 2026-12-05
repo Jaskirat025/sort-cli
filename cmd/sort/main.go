@@ -14,7 +14,6 @@ import (
 
 	"sort-cli/internal/dedup"
 	"sort-cli/internal/gui"
-	"sort-cli/internal/metrics"
 	"sort-cli/internal/organizer"
 	"sort-cli/internal/scanner"
 	"sort-cli/internal/search"
@@ -25,7 +24,7 @@ import (
 const (
 	appName    = "S.O.R.T."
 	appTagline = "Smart Organizer & Retrieval Toolkit"
-	appVersion = "1.2.0"
+	appVersion = "1.2.1"
 )
 
 func main() {
@@ -71,7 +70,6 @@ func runScan(args []string, stdout, stderr io.Writer) error {
 	fs := newFlagSet("scan", stderr)
 	workers := fs.Int("workers", runtime.NumCPU(), "Worker pool size for directory traversal")
 	jsonOut := fs.Bool("json", false, "Emit structured JSON summary")
-	syncMetrics := fs.Bool("sync-metrics", false, "Sync anonymous run telemetry to TIGER_DB_URL if configured")
 
 	pos, err := parseFlexible(fs, args)
 	if err != nil {
@@ -99,14 +97,6 @@ func runScan(args []string, stdout, stderr io.Writer) error {
 	if err != nil {
 		return err
 	}
-	metrics.Sync(context.Background(), *syncMetrics, metrics.Event{
-		Command:           "scan",
-		ScannedFiles:      len(scanRes.Files),
-		ProtectedProjects: len(scanRes.Protected),
-		DuplicateCount:    dedupRes.DuplicateCount,
-		ReclaimableBytes:  dedupRes.TotalReclaimableBytes,
-		DurationMS:        scanRes.DurationMS + dedupRes.DurationMS,
-	})
 
 	if *jsonOut {
 		payload := struct {
@@ -143,7 +133,6 @@ func runOrganize(args []string, stdout, stderr io.Writer) error {
 	topLevel := fs.Bool("top-level", false, "Organize only loose files in the root folder, preserving personal subfolders")
 	workers := fs.Int("workers", runtime.NumCPU(), "Worker pool size for scanning and deduplication")
 	jsonOut := fs.Bool("json", false, "Emit structured JSON plan/report")
-	syncMetrics := fs.Bool("sync-metrics", false, "Sync anonymous run telemetry to TIGER_DB_URL if configured")
 
 	pos, err := parseFlexible(fs, args)
 	if err != nil {
@@ -175,15 +164,6 @@ func runOrganize(args []string, stdout, stderr io.Writer) error {
 	if err != nil {
 		return err
 	}
-	metrics.Sync(context.Background(), *syncMetrics, metrics.Event{
-		Command:           "organize",
-		Preset:            plan.Preset,
-		ScannedFiles:      plan.ScannedFiles,
-		ProtectedProjects: len(plan.Protected),
-		DuplicateCount:    plan.DuplicateCount,
-		ReclaimableBytes:  plan.DuplicateReclaimBytes,
-		DurationMS:        plan.DurationMS,
-	})
 
 	if *jsonOut {
 		return writeJSON(stdout, execRes)
@@ -229,7 +209,6 @@ func runDedup(args []string, stdout, stderr io.Writer) error {
 	apply := fs.Bool("apply", false, "Quarantine duplicates into _SORT_Duplicates/ (defaults to safe Dry-Run)")
 	workers := fs.Int("workers", runtime.NumCPU(), "Worker pool size for size-first SHA-256 hashing")
 	jsonOut := fs.Bool("json", false, "Emit structured JSON duplicate groups")
-	syncMetrics := fs.Bool("sync-metrics", false, "Sync anonymous run telemetry to TIGER_DB_URL if configured")
 
 	pos, err := parseFlexible(fs, args)
 	if err != nil {
@@ -288,14 +267,6 @@ func runDedup(args []string, stdout, stderr io.Writer) error {
 			undoSessionID = sess.ID
 		}
 	}
-	metrics.Sync(context.Background(), *syncMetrics, metrics.Event{
-		Command:           "dedup",
-		ScannedFiles:      dedupRes.TotalInputFiles,
-		ProtectedProjects: len(scanRes.Protected),
-		DuplicateCount:    dedupRes.DuplicateCount,
-		ReclaimableBytes:  dedupRes.TotalReclaimableBytes,
-		DurationMS:        scanRes.DurationMS + dedupRes.DurationMS,
-	})
 
 	if *jsonOut {
 		payload := struct {

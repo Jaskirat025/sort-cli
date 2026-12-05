@@ -93,26 +93,19 @@ Every CLI subcommand supports `--json` for scripts and CI pipelines.
 
 ```text
 sort-cli/
-├── cmd/sort/               # Entrypoint: launches Desktop Studio GUI by default + CLI & TUI modes
+├── cmd/
+│   ├── sort-studio/        # Pure native Windows Desktop .exe entrypoint (-H=windowsgui)
+│   └── sort/               # Hybrid CLI, TUI & Studio entrypoint
 ├── internal/
-│   ├── gui/                # Embedded offline Desktop Studio Web App (//go:embed + CSRF loopback API)
+│   ├── gui/                # Native Win32 Desktop Window, Windows 11 Folder Dialog & Studio UI
 │   ├── guard/              # O(1) Lstat Project-Aware Guard (.git, go.mod, package.json, .venv...)
 │   ├── scanner/            # Bounded NumCPU() walker + automatic self-executable exclusion
 │   ├── dedup/              # Size-first filter + 64 KB streaming SHA-256 worker pool
 │   ├── organizer/          # Dry-Run planner, 3 presets, selective file check & collision safety
 │   ├── undo/               # Atomic .sort_history/<id>.json journals & LIFO rollback
 │   ├── search/             # Concurrent filename + UTF-8 line search with binary sniffing
-│   ├── ui/                 # Bubble Tea + Lip Gloss HUD (60-30-10 Industrial Telemetry Dark)
-│   └── metrics/            # Optional offline-safe telemetry sync (--sync-metrics)
-└── assets/                 # Motion demo GIF, MP4 action video, and SVG visual workflow guide
-```
-
-### Optional Tiger Data / PostgreSQL Telemetry (`--sync-metrics`)
-S.O.R.T. operates **100% offline by default**. To export anonymous aggregate run counters to a Tiger Cloud / TimescaleDB hypertable, set `TIGER_DB_URL` and pass `--sync-metrics`:
-
-```bash
-export TIGER_DB_URL="postgres://user:password@host:port/tsdb?sslmode=require"
-sort scan ~/Downloads --sync-metrics
+│   └── ui/                 # Bubble Tea + Lip Gloss HUD (60-30-10 Industrial Telemetry Dark)
+└── assets/                 # 60-FPS vector motion demo, animated GIF, and SVG visual guide
 ```
 
 ---

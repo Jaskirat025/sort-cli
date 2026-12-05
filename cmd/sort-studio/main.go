@@ -6,7 +6,7 @@ import (
 	"sort-cli/internal/gui"
 )
 
-const studioVersion = "1.2.0"
+const studioVersion = "1.2.1"
 
 func main() {
 	initial := ""

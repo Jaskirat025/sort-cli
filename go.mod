@@ -6,7 +6,6 @@ require (
 	github.com/charmbracelet/bubbletea v1.3.11
 	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/jchv/go-webview2 v0.0.0-20260205173254-56598839c808
-	github.com/lib/pq v1.12.3
 )
 
 require (
