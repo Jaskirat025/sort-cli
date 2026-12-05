@@ -17,14 +17,11 @@
 
 ![S.O.R.T. 4-Step Visual Workflow](assets/tutorial-visual.svg)
 
-### How to Use S.O.R.T. Outside the Terminal (Desktop Studio Mode)
-1. **Download & Double-Click:** Grab `sort-windows-amd64.exe` (or macOS/Linux binary) from [**Releases**](https://github.com/Jaskirat025/sort-cli/releases) and **double-click it**. S.O.R.T. automatically opens **S.O.R.T. Studio** in a clean desktop app window (with built-in **IT / EN** language toggle and interactive visual guide).
-2. **Pick a Folder Visually:** Click the quick buttons (**Downloads**, **Desktop**, **Documents**) or click **Browse Folders...** to navigate drives and folders with your mouse.
-3. **Review the Safe Preview:**
-   - Developer repositories (`.git`, `go.mod`, `package.json`, `Cargo.toml`, `pyproject.toml`, `.venv`) are automatically locked with a green **`[PROTECTED]`** shield — **0 code files are ever moved**.
-   - Personal subfolders stay untouched by default unless you explicitly enable subfolder flattening.
-   - Check or uncheck individual files in the preview table and inspect the visual category distribution chart.
-4. **Apply or Undo in 1 Click:** Click **Apply Selected Moves**. Every run saves a local journal in `.sort_history/` — click **Undo Last Action** in the top bar at any time to restore every single file to its exact starting location.
+### How to Use S.O.R.T. Studio (Native Windows Desktop `.exe` — Zero Browser, Zero Terminal)
+1. **Download & Launch:** Grab **`SORT-Studio-windows-amd64.exe`** from [**Releases**](https://github.com/Jaskirat025/sort-cli/releases/latest) and double-click it. It opens a **native Win32 Desktop Window** (built with native Windows COM + HiDPI `PerMonitorV2` scaling — **zero web browser tabs, zero black terminal window, zero installation**).
+2. **Test Safely in 1 Click (Built-in Demo Sandbox):** Click **"Try Safe Demo Sandbox Folder (1 Click)"** on the Quick Start screen to generate a realistic test folder (`SORT_Demo_Sicura` with PDFs, duplicates, and a `.git` repo) and try organizing + Undo live before touching your own files.
+3. **Pick Any Folder with Native Windows Explorer Dialog:** Click **"Choose Folder..."** to open the standard Windows 11 Explorer folder picker dialog, or click **Downloads** / **Desktop** in the left sidebar.
+4. **Review Shield, Check Files & Undo Anytime:** Developer projects (`.git`, `package.json`, `go.mod`, `.venv`) lock automatically with a green **`[PROTECTED]`** shield (`0` files touched). Click **Organize Selected Files** — and click **Undo Last Run** in the top bar anytime to restore every file to its original path.
 
 ---
 

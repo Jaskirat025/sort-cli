@@ -85,9 +85,14 @@ func (s *Server) Handler() http.Handler {
 	return s.mux
 }
 
-// Launch starts S.O.R.T. Desktop Studio on 127.0.0.1, opens a native-style app window,
-// and blocks cleanly until interrupted.
+// Launch opens the native OS desktop Studio window on Windows (zero browser, zero localhost port),
+// falling back to local Studio only on non-Windows platforms.
 func Launch(opts Options, stdout io.Writer) error {
+	return LaunchNative(opts, stdout)
+}
+
+// LaunchServerFallback serves Studio over loopback for non-Windows platforms or headless tests.
+func LaunchServerFallback(opts Options, stdout io.Writer) error {
 	srv, err := NewServer(opts.InitialDir, opts.Version)
 	if err != nil {
 		return err
@@ -149,6 +154,17 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("/api/search", s.requireToken(s.handleSearch))
 	s.mux.HandleFunc("/api/undo", s.requireToken(s.handleUndo))
 	s.mux.HandleFunc("/api/open", s.requireToken(s.handleOpenInOS))
+	s.mux.HandleFunc("/api/create-demo", s.requireToken(s.handleCreateDemo))
+}
+
+func (s *Server) handleCreateDemo(w http.ResponseWriter, r *http.Request) {
+	ctrl := NewController(s.initialDir, s.version)
+	demoPath, err := ctrl.CreateDemoSandbox()
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	writeJSONResp(w, http.StatusOK, map[string]string{"path": demoPath})
 }
 
 func (s *Server) requireToken(next http.HandlerFunc) http.HandlerFunc {
