@@ -2,6 +2,16 @@
 
 All notable changes to **S.O.R.T.** are documented in this file.
 
+## [1.1.0] - 2026-12-05
+
+### Added
+- **S.O.R.T. Desktop Studio (`internal/gui`):** Embedded offline visual desktop interface (`//go:embed`) launched automatically when opening `sort.exe` outside a terminal (`sort` / `sort gui`), featuring a 4-step visual onboarding guide, visual folder browser, stacked category chart, per-file checkboxes, bilingual `IT / EN` switcher, OS file-manager reveal, and 1-click Undo.
+- **Visual Walkthrough & Motion Assets (`assets/`):** Added 60-FPS vector motion action animation (`demo-motion.svg`), 90-frame animated `demo.gif`, and 4-step `tutorial-visual.svg`.
+- **Safe Personal Subfolder Scope (`--top-level`):** Preserves personal non-code subfolders by default in Desktop Studio (`TopLevelOnly` option) and supports selective file execution (`ExecuteSelected`).
+
+### Fixed
+- **Self-Executable Exclusion:** `scanner.Scan` automatically detects and skips the running `sort` / `sort.exe` binary via `os.SameFile` so organizing `~/Downloads` never attempts to move S.O.R.T. itself.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added

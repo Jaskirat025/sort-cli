@@ -66,8 +66,9 @@ func IsValidPreset(name string) bool {
 
 // Options configures plan generation and execution.
 type Options struct {
-	Preset  string
-	Workers int
+	Preset       string
+	Workers      int
+	TopLevelOnly bool
 }
 
 // DefaultOptions returns Dry-Run-ready defaults with downloads-clean and NumCPU workers.
@@ -162,6 +163,9 @@ func BuildPlan(ctx context.Context, root string, opts Options) (Plan, error) {
 
 	scanOpts := scanner.DefaultOptions()
 	scanOpts.Workers = workers
+	if opts.TopLevelOnly {
+		scanOpts.MaxDepth = 1
+	}
 
 	scanRes, err := scanner.Scan(ctx, root, scanOpts)
 	if err != nil {
@@ -273,6 +277,12 @@ func BuildPlan(ctx context.Context, root string, opts Options) (Plan, error) {
 // Execute runs a Plan cleanly. When apply is false (Dry-Run default), zero disk writes occur.
 // When apply is true, moves execute safely and a transactional Undo journal is persisted.
 func Execute(plan Plan, apply bool) (ExecutionResult, error) {
+	return ExecuteSelected(plan, apply, nil)
+}
+
+// ExecuteSelected executes either all moves in plan (when selectedSources is nil)
+// or strictly the subset of source paths marked true in selectedSources.
+func ExecuteSelected(plan Plan, apply bool, selectedSources map[string]bool) (ExecutionResult, error) {
 	if !apply {
 		return ExecutionResult{
 			Mode:    "DRY-RUN",
@@ -294,6 +304,9 @@ func Execute(plan Plan, apply bool) (ExecutionResult, error) {
 	recorded := make([]undo.RecordedMove, 0, len(plan.Moves))
 
 	for _, mv := range plan.Moves {
+		if selectedSources != nil && !selectedSources[mv.Source] {
+			continue
+		}
 		if err := os.MkdirAll(filepath.Dir(mv.Destination), 0o755); err != nil {
 			res.FailedMoves = append(res.FailedMoves, MoveFailure{
 				Source: mv.Source,

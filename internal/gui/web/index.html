@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.O.R.T. Studio — Smart Organizer &amp; Retrieval Toolkit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top App Bar -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="brand-glyph" aria-hidden="true"></span>
+      <div>
+        <div class="brand-name">S.O.R.T. Studio <span class="brand-ver" id="app-version">v1.0.0</span></div>
+        <div class="brand-sub" data-i18n="appSubtitle">Organizzatore sicuro, anti-duplicati e ricerca istantanea</div>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      <button type="button" class="btn btn--ghost" id="btn-quick-undo" hidden>
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6H10.5a3.5 3.5 0 1 1 0 7H7M4 6l3-3M4 6l3 3"/></svg>
+        <span data-i18n="quickUndo">Annulla Ultima Azione</span>
+      </button>
+
+      <button type="button" class="btn btn--ghost" id="btn-toggle-guide">
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.5 6.2a1.6 1.6 0 0 1 3 .7c0 1.1-1.5 1.4-1.5 2.4M8 11.8h.01"/></svg>
+        <span data-i18n="guideBtn">Tutorial Visuale</span>
+      </button>
+
+      <button type="button" class="btn btn--ghost" id="btn-lang-toggle" title="Switch Language IT / EN">IT / EN</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Collapsible Visual 4-Step Onboarding Tutorial -->
+    <section class="tutorial-banner" id="tutorial-banner" aria-label="Visual Tutorial">
+      <div class="tutorial-banner__head">
+        <div>
+          <span class="eyebrow" data-i18n="tutEyebrow">GUIDA VISUALE PASSO-PASSO</span>
+          <h2 class="tutorial-banner__title" data-i18n="tutTitle">Come riordinare una cartella in totale sicurezza in 4 passi</h2>
+        </div>
+        <button type="button" class="btn btn--sm btn--outline" id="btn-close-guide" data-i18n="tutHide">Chiudi Guida</button>
+      </div>
+
+      <div class="tutorial-steps">
+        <div class="tut-step">
+          <div class="tut-step__head">
+            <span class="tut-step__num">1</span>
+            <svg class="tut-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-12Z"/></svg>
+          </div>
+          <h3 data-i18n="tut1Title">Scegli la cartella</h3>
+          <p data-i18n="tut1Desc">Clicca sui pulsanti rapidi (Downloads, Desktop, Documenti) o usa "Sfoglia Cartelle" senza scrivere comandi.</p>
+        </div>
+
+        <div class="tut-step">
+          <div class="tut-step__head">
+            <span class="tut-step__num">2</span>
+            <svg class="tut-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.4 8.6-8 9.8C7.4 20.6 4 17 4 12V7l8-4Z"/><path d="M9 12.2l2 2 4-4.2"/></svg>
+          </div>
+          <h3 data-i18n="tut2Title">Scudo Progetti Attivo</h3>
+          <p data-i18n="tut2Desc">Le cartelle di codice (.git, package.json, go.mod, .venv) vengono rilevate e bloccate in automatico: 0 file toccati.</p>
+        </div>
+
+        <div class="tut-step">
+          <div class="tut-step__head">
+            <span class="tut-step__num">3</span>
+            <svg class="tut-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
+          </div>
+          <h3 data-i18n="tut3Title">Controlla l'Anteprima</h3>
+          <p data-i18n="tut3Desc">Nulla viene spostato da solo: vedi prima "Da -> A", spunta o togli la spunta dai singoli file che preferisci.</p>
+        </div>
+
+        <div class="tut-step">
+          <div class="tut-step__head">
+            <span class="tut-step__num">4</span>
+            <svg class="tut-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 9h10a4 4 0 1 1 0 8H9M5 9l3.5-3.5M5 9l3.5 3.5"/></svg>
+          </div>
+          <h3 data-i18n="tut4Title">Applica o Ripristina</h3>
+          <p data-i18n="tut4Desc">Conferma con 1 clic. Ogni azione salva un registro locale: se cambi idea, "Ripristina (Undo)" rimette tutto al posto originale.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Target Folder Selector Card -->
+    <section class="folder-bar" aria-label="Target Folder">
+      <div class="folder-bar__top">
+        <div class="folder-bar__label" data-i18n="activeFolderLabel">CARTELLA SELEZIONATA</div>
+        <div class="quick-chips" id="quick-folder-chips"></div>
+      </div>
+
+      <div class="folder-bar__controls">
+        <input type="text" class="folder-input mono" id="folder-input" spellcheck="false" aria-label="Folder path" />
+        <button type="button" class="btn btn--outline" id="btn-browse-folder">
+          <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5h4.2l1.4 1.6H14v7.4H2V4.5Z"/></svg>
+          <span data-i18n="browseBtn">Sfoglia Cartelle...</span>
+        </button>
+        <button type="button" class="btn btn--outline" id="btn-open-explorer">
+          <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7.5 8.5"/></svg>
+          <span data-i18n="openExplorerBtn">Apri in Esplora File</span>
+        </button>
+        <button type="button" class="btn btn--primary" id="btn-rescan">
+          <span data-i18n="scanNowBtn">Analizza Cartella</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Live Summary Strip -->
+    <section class="kpi-grid" aria-label="Folder Telemetry">
+      <div class="kpi-card">
+        <span class="kpi-card__label" data-i18n="kpiMoves">File da ordinare</span>
+        <strong class="kpi-card__val mono" id="kpi-moves">0</strong>
+        <span class="kpi-card__sub mono" id="kpi-moves-size">0 B</span>
+      </div>
+      <div class="kpi-card kpi-card--safe">
+        <span class="kpi-card__label" data-i18n="kpiProtected">Progetti codice protetti</span>
+        <strong class="kpi-card__val mono" id="kpi-protected">0</strong>
+        <span class="kpi-card__sub" data-i18n="kpiProtectedSub">Scudo .git / dev attivo</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-card__label" data-i18n="kpiDups">Duplicati identici (SHA-256)</span>
+        <strong class="kpi-card__val mono" id="kpi-dups">0</strong>
+        <span class="kpi-card__sub mono" id="kpi-dups-reclaim">0 B recuperabili</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-card__label" data-i18n="kpiUndo">Sessioni Undo salvate</span>
+        <strong class="kpi-card__val mono" id="kpi-sessions">0</strong>
+        <span class="kpi-card__sub" id="kpi-latency">0.0 ms</span>
+      </div>
+    </section>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="studio-tabs" role="tablist" aria-label="Workspaces">
+      <button type="button" role="tab" aria-selected="true" class="studio-tab is-active" data-tab="organize">
+        <span data-i18n="tabOrganize">1. Organizza Cartella</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="studio-tab" data-tab="duplicates">
+        <span data-i18n="tabDuplicates">2. Duplicati SHA-256</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="studio-tab" data-tab="search">
+        <span data-i18n="tabSearch">3. Cerca Testo e File</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="studio-tab" data-tab="history">
+        <span data-i18n="tabHistory">4. Cronologia &amp; Ripristino (Undo)</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: ORGANIZE -->
+    <section class="tab-view" id="view-organize">
+      <!-- 1-Click Preset Cards -->
+      <div class="preset-row" id="preset-cards"></div>
+
+      <!-- Safe Scope Toggle + Protected Projects Visual Shield -->
+      <div class="scope-strip">
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-recursive" />
+          <span data-i18n="recursiveLabel">Includi anche file dentro sottocartelle normali (di default spento per non toccare le tue cartelle personali)</span>
+        </label>
+        <div class="shield-pills" id="protected-pills"></div>
+      </div>
+
+      <!-- Visual Category Breakdown Chart -->
+      <div class="chart-card" id="category-chart-card">
+        <div class="chart-card__head">
+          <span class="chart-card__title" data-i18n="chartTitle">DISTRIBUZIONE VISUALE PER CATEGORIA (ANTEPRIMA DRY-RUN)</span>
+          <span class="mono chart-card__meta" id="chart-meta"></span>
+        </div>
+        <div class="stacked-bar" id="stacked-bar"></div>
+        <div class="chart-legend" id="chart-legend"></div>
+      </div>
+
+      <!-- Interactive Moves Table -->
+      <div class="panel-card">
+        <div class="panel-card__toolbar">
+          <div class="toolbar-left">
+            <label class="checkbox-label">
+              <input type="checkbox" id="chk-select-all" checked />
+              <strong data-i18n="selectAllLabel">Seleziona tutti</strong>
+            </label>
+            <input type="search" class="filter-input" id="move-filter" placeholder="Filtra per nome o categoria..." data-i18n-placeholder="filterPlaceholder" />
+          </div>
+
+          <button type="button" class="btn btn--primary btn--lg" id="btn-apply-moves">
+            <span id="btn-apply-label">Applica Spostamenti Selezionati</span>
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:2.5rem"></th>
+                <th data-i18n="colFrom">Percorso Attuale</th>
+                <th data-i18n="colCategory">Categoria</th>
+                <th data-i18n="colTo">Nuova Destinazione</th>
+                <th style="text-align:right" data-i18n="colSize">Dimensione</th>
+              </tr>
+            </thead>
+            <tbody id="moves-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DUPLICATES -->
+    <section class="tab-view" id="view-duplicates" hidden>
+      <div class="pipeline-visual">
+        <div class="pipe-node">
+          <span class="pipe-node__tag">FASE 1</span>
+          <strong id="pipe-total">0 file</strong>
+          <span data-i18n="pipe1Desc">Confronto istantaneo dimensione esatta in byte</span>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+        <div class="pipe-node">
+          <span class="pipe-node__tag">FASE 2</span>
+          <strong id="pipe-hashed">0 candidati</strong>
+          <span data-i18n="pipe2Desc">Impronta crittografica SHA-256 solo sulle collisioni</span>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+        <div class="pipe-node pipe-node--safe">
+          <span class="pipe-node__tag">QUARANTENA SICURA</span>
+          <strong id="pipe-dups">0 copie extra</strong>
+          <span data-i18n="pipe3Desc">1 originale sempre mantenuto; copie isolate in _SORT_Duplicates</span>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-card__toolbar">
+          <span class="panel-note" data-i18n="dupToolbarNote">S.O.R.T. non cancella mai i duplicati in modo distruttivo: li isola in _SORT_Duplicates/ con Undo completo.</span>
+          <button type="button" class="btn btn--primary" id="btn-quarantine-dups" data-i18n="quarantineBtn">Isola Duplicati Selezionati</button>
+        </div>
+        <div id="dup-groups-list" class="dup-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEARCH -->
+    <section class="tab-view" id="view-search" hidden>
+      <div class="panel-card">
+        <div class="search-controls">
+          <input type="search" class="search-input" id="live-search-input" placeholder="Cerca una parola nei nomi file o dentro PDF/testo/codice..." data-i18n-placeholder="searchPlaceholder" />
+          <input type="text" class="ext-input mono" id="live-search-ext" placeholder=".md,.txt,.go,.sql" aria-label="Extension filter" />
+          <button type="button" class="btn btn--primary" id="btn-run-search" data-i18n="searchBtn">Cerca Ora</button>
+        </div>
+        <div class="search-meta mono" id="search-meta"></div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: UNDO HISTORY -->
+    <section class="tab-view" id="view-history" hidden>
+      <div class="panel-card">
+        <div class="panel-card__toolbar">
+          <span class="panel-note" data-i18n="historyNote">Ogni operazione applicata viene registrata su disco in .sort_history/ e può essere annullata riportando ogni file al percorso originale.</span>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Visual Folder Browser Modal -->
+  <div class="modal-backdrop" id="folder-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__head">
+        <h3 id="modal-title" data-i18n="modalTitle">Seleziona una Cartella</h3>
+        <button type="button" class="btn btn--sm btn--ghost" id="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal__pathbar">
+        <button type="button" class="btn btn--sm btn--outline" id="btn-modal-up" data-i18n="upBtn">&uarr; Livello Superiore</button>
+        <code class="modal__curpath" id="modal-current-path"></code>
+      </div>
+      <div class="modal__list" id="modal-folder-list"></div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="btn-cancel-modal" data-i18n="cancelBtn">Annulla</button>
+        <button type="button" class="btn btn--primary" id="btn-confirm-modal" data-i18n="chooseFolderBtn">Usa Questa Cartella</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

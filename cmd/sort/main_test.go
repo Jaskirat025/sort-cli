@@ -20,7 +20,7 @@ func TestCLISubcommandsAndDryRunDefault(t *testing.T) {
 		{
 			name:       "default launches HUD in dry-run",
 			args:       []string{"ui", tmpDir},
-			wantStdout: "[HUD] S.O.R.T. v1.0.0",
+			wantStdout: "[HUD] S.O.R.T. v1.1.0",
 		},
 		{
 			name:       "organize defaults to DRY-RUN even with positional path before flags",
@@ -60,7 +60,7 @@ func TestCLISubcommandsAndDryRunDefault(t *testing.T) {
 		{
 			name:       "version prints metadata",
 			args:       []string{"version"},
-			wantStdout: "S.O.R.T. (Smart Organizer & Retrieval Toolkit) v1.0.0",
+			wantStdout: "S.O.R.T. (Smart Organizer & Retrieval Toolkit) v1.1.0",
 		},
 	}
 

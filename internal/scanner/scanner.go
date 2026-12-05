@@ -35,6 +35,7 @@ type SkippedEntry struct {
 // Options configures recursive scanning behavior and concurrency.
 type Options struct {
 	Workers         int
+	MaxDepth        int // 0 = unlimited depth; 1 = top-level files only
 	ProtectProjects bool
 	AllowRootRepo   bool
 	ExtraMarkers    []string
@@ -106,6 +107,8 @@ func Scan(ctx context.Context, root string, opts Options) (Result, error) {
 		Skipped:   make([]SkippedEntry, 0),
 	}
 
+	selfExeInfo := resolveSelfExecutableInfo()
+
 	if opts.ProtectProjects {
 		markers, protected, inspectErr := guard.InspectDir(absRoot, opts.ExtraMarkers...)
 		if inspectErr == nil && protected {
@@ -142,8 +145,8 @@ func Scan(ctx context.Context, root string, opts Options) (Result, error) {
 		mu.Unlock()
 	}
 
-	var walkDir func(dir string)
-	walkDir = func(dir string) {
+	var walkDir func(dir string, depth int)
+	walkDir = func(dir string, depth int) {
 		defer dirWG.Done()
 
 		if ctx.Err() != nil {
@@ -213,7 +216,9 @@ func Scan(ctx context.Context, root string, opts Options) (Result, error) {
 					}
 				}
 
-				subDirs = append(subDirs, fullPath)
+				if opts.MaxDepth <= 0 || depth < opts.MaxDepth {
+					subDirs = append(subDirs, fullPath)
+				}
 				continue
 			}
 
@@ -226,6 +231,10 @@ func Scan(ctx context.Context, root string, opts Options) (Result, error) {
 				}
 				if !fInfo.Mode().IsRegular() {
 					recordSkipped(fullPath, "non_regular", "special file skipped")
+					continue
+				}
+				if selfExeInfo != nil && os.SameFile(selfExeInfo, fInfo) {
+					recordSkipped(fullPath, "self_executable", "running S.O.R.T. binary excluded automatically")
 					continue
 				}
 				if guard.IsTransientOrSystemFile(name) {
@@ -258,6 +267,10 @@ func Scan(ctx context.Context, root string, opts Options) (Result, error) {
 				recordSkipped(fullPath, "stat_error", infoErr.Error())
 				continue
 			}
+			if selfExeInfo != nil && os.SameFile(selfExeInfo, fInfo) {
+				recordSkipped(fullPath, "self_executable", "running S.O.R.T. binary excluded automatically")
+				continue
+			}
 
 			rel, relErr := filepath.Rel(absRoot, fullPath)
 			if relErr != nil {
@@ -287,12 +300,12 @@ func Scan(ctx context.Context, root string, opts Options) (Result, error) {
 				break
 			}
 			dirWG.Add(1)
-			go walkDir(sub)
+			go walkDir(sub, depth+1)
 		}
 	}
 
 	dirWG.Add(1)
-	go walkDir(absRoot)
+	go walkDir(absRoot, 1)
 	dirWG.Wait()
 
 	if err := ctx.Err(); err != nil {
@@ -314,4 +327,19 @@ func Scan(ctx context.Context, root string, opts Options) (Result, error) {
 	res.Duration = time.Since(start)
 	res.DurationMS = float64(res.Duration.Microseconds()) / 1000.0
 	return res, nil
+}
+
+func resolveSelfExecutableInfo() os.FileInfo {
+	exePath, err := os.Executable()
+	if err != nil || exePath == "" {
+		return nil
+	}
+	if resolved, evalErr := filepath.EvalSymlinks(exePath); evalErr == nil {
+		exePath = resolved
+	}
+	info, err := os.Stat(exePath)
+	if err != nil {
+		return nil
+	}
+	return info
 }

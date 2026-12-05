@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" fill="none">
+  <style>
+    @keyframes scanBeam {
+      0%, 18%   { opacity: 0; transform: translateY(0px); }
+      20%       { opacity: 1; transform: translateY(0px); }
+      36%       { opacity: 1; transform: translateY(310px); }
+      38%, 100% { opacity: 0; transform: translateY(310px); }
+    }
+    @keyframes repoShield {
+      0%, 24%   { opacity: 0; }
+      28%, 94%  { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+    @keyframes flyDoc {
+      0%, 44%   { transform: translate(0px, 0px); }
+      58%, 78%  { transform: translate(542px, 0px); }
+      92%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes flyImg {
+      0%, 46%   { transform: translate(0px, 0px); }
+      60%, 80%  { transform: translate(542px, -52px); }
+      94%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes flyDup {
+      0%, 48%   { transform: translate(0px, 0px); }
+      62%, 82%  { transform: translate(542px, -52px); }
+      95%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes flyZip {
+      0%, 50%   { transform: translate(0px, 0px); }
+      64%, 84%  { transform: translate(542px, -52px); }
+      96%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes cursorMove {
+      0%, 20%   { transform: translate(480px, 340px); }
+      38%, 46%  { transform: translate(948px, 148px); }
+      72%, 82%  { transform: translate(742px, 148px); }
+      96%, 100% { transform: translate(480px, 340px); }
+    }
+    @keyframes clickRing {
+      0%, 41%, 47%, 77%, 83%, 100% { opacity: 0; transform: scale(0.5); }
+      43%, 79%                     { opacity: 1; transform: scale(1.25); }
+    }
+    @keyframes step1 { 0%, 22% { fill: #E59838; } 23%, 100% { fill: #EDE6D8; } }
+    @keyframes step2 { 0%, 22% { fill: #EDE6D8; } 23%, 44% { fill: #E59838; } 45%, 100% { fill: #EDE6D8; } }
+    @keyframes step3 { 0%, 44% { fill: #EDE6D8; } 45%, 76% { fill: #E59838; } 77%, 100% { fill: #EDE6D8; } }
+    @keyframes step4 { 0%, 76% { fill: #EDE6D8; } 77%, 100% { fill: #E59838; } }
+
+    @keyframes cap1 { 0%, 22% { opacity: 1; } 23%, 100% { opacity: 0; } }
+    @keyframes cap2 { 0%, 22% { opacity: 0; } 23%, 44% { opacity: 1; } 45%, 100% { opacity: 0; } }
+    @keyframes cap3 { 0%, 44% { opacity: 0; } 45%, 76% { opacity: 1; } 77%, 100% { opacity: 0; } }
+    @keyframes cap4 { 0%, 76% { opacity: 0; } 77%, 100% { opacity: 1; } }
+
+    .beam   { animation: scanBeam 10s ease-in-out infinite; }
+    .shield { animation: repoShield 10s ease-in-out infinite; }
+    .c-doc  { animation: flyDoc 10s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .c-img  { animation: flyImg 10s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .c-dup  { animation: flyDup 10s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .c-zip  { animation: flyZip 10s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .ptr    { animation: cursorMove 10s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .ring   { animation: clickRing 10s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+    .s1     { animation: step1 10s steps(1) infinite; }
+    .s2     { animation: step2 10s steps(1) infinite; }
+    .s3     { animation: step3 10s steps(1) infinite; }
+    .s4     { animation: step4 10s steps(1) infinite; }
+    .t1     { animation: cap1 10s steps(1) infinite; }
+    .t2     { animation: cap2 10s steps(1) infinite; }
+    .t3     { animation: cap3 10s steps(1) infinite; }
+    .t4     { animation: cap4 10s steps(1) infinite; }
+  </style>
+
+  <!-- Window Canvas -->
+  <rect width="1120" height="630" fill="#F5F0E6"/>
+  <rect x="20" y="18" width="1080" height="594" fill="#FAF7F0" stroke="#141413" stroke-width="2"/>
+
+  <!-- Titlebar -->
+  <rect x="20" y="18" width="1080" height="50" fill="#141413"/>
+  <rect x="38" y="33" width="10" height="20" fill="#E59838"/>
+  <text x="58" y="49" fill="#FAF7F0" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">S.O.R.T. Studio v1.1.0  —  Visual Desktop Organizer (Zero Terminal)</text>
+  <text x="955" y="48" fill="#E59838" font-family="Consolas, monospace" font-size="13" font-weight="700">IT / EN  |  UNDO</text>
+
+  <!-- 4-Step Storyboard Strip -->
+  <rect class="s1" x="40"  y="82" width="252" height="32" stroke="#CFC7B8"/>
+  <text x="54"  y="103" fill="#141413" font-family="Consolas, monospace" font-size="12" font-weight="700">1. CARTELLA NEL CAOS</text>
+
+  <rect class="s2" x="302" y="82" width="252" height="32" stroke="#CFC7B8"/>
+  <text x="316" y="103" fill="#141413" font-family="Consolas, monospace" font-size="12" font-weight="700">2. SCUDO .GIT &amp; ANTEPRIMA</text>
+
+  <rect class="s3" x="564" y="82" width="252" height="32" stroke="#CFC7B8"/>
+  <text x="578" y="103" fill="#141413" font-family="Consolas, monospace" font-size="12" font-weight="700">3. RIORDINO IN 1 CLIC</text>
+
+  <rect class="s4" x="826" y="82" width="254" height="32" stroke="#CFC7B8"/>
+  <text x="840" y="103" fill="#141413" font-family="Consolas, monospace" font-size="12" font-weight="700">4. RIPRISTINO (UNDO)</text>
+
+  <!-- Toolbar -->
+  <rect x="40" y="126" width="1040" height="42" fill="#EDE6D8" stroke="#CFC7B8"/>
+  <text x="56" y="152" fill="#141413" font-family="Consolas, monospace" font-size="14" font-weight="700">CARTELLA:  C:\Users\Dev\Downloads</text>
+
+  <rect x="652" y="132" width="194" height="30" fill="#141413"/>
+  <text x="670" y="152" fill="#E59838" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Annulla Azione (Undo)</text>
+
+  <rect x="858" y="132" width="208" height="30" fill="#9E4F10"/>
+  <text x="880" y="152" fill="#FAF7F0" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Applica 4 Spostamenti</text>
+
+  <!-- Left Source Box & Right Organized Destinations Box -->
+  <rect x="40" y="180" width="490" height="352" fill="#F5F0E6" stroke="#CFC7B8"/>
+  <text x="56" y="202" fill="#5E5A53" font-family="Consolas, monospace" font-size="12" font-weight="700">ORIGINE: ~/Downloads (File Sciolti &amp; Progetti)</text>
+
+  <rect x="570" y="180" width="510" height="352" fill="#F5F0E6" stroke="#CFC7B8"/>
+  <text x="586" y="202" fill="#5E5A53" font-family="Consolas, monospace" font-size="12" font-weight="700">CATEGORIE ORDINATE &amp; QUARANTENA DUPLICATI</text>
+
+  <!-- Destination Slots -->
+  <rect x="588" y="218" width="474" height="48" fill="#FAF7F0" stroke="#CFC7B8" stroke-dasharray="4 3"/>
+  <text x="600" y="236" fill="#9E4F10" font-family="Consolas, monospace" font-size="11" font-weight="700">Documents/</text>
+
+  <rect x="588" y="278" width="474" height="48" fill="#FAF7F0" stroke="#CFC7B8" stroke-dasharray="4 3"/>
+  <text x="600" y="296" fill="#1D4ED8" font-family="Consolas, monospace" font-size="11" font-weight="700">Images/</text>
+
+  <rect x="588" y="338" width="474" height="48" fill="#FAF7F0" stroke="#CFC7B8" stroke-dasharray="4 3"/>
+  <text x="600" y="356" fill="#B45309" font-family="Consolas, monospace" font-size="11" font-weight="700">_SORT_Duplicates/ (SHA-256 Safe Quarantine)</text>
+
+  <rect x="588" y="398" width="474" height="48" fill="#FAF7F0" stroke="#CFC7B8" stroke-dasharray="4 3"/>
+  <text x="600" y="416" fill="#57534E" font-family="Consolas, monospace" font-size="11" font-weight="700">Archives/</text>
+
+  <!-- Protected Git Repo Card (Stays 100% Locked on Left!) -->
+  <g>
+    <rect x="58" y="278" width="452" height="46" fill="#FAF7F0" stroke="#CFC7B8"/>
+    <text x="72" y="306" fill="#141413" font-family="Consolas, monospace" font-size="13" font-weight="700">webapp-project/ (.git, package.json)</text>
+    <g class="shield">
+      <rect x="58" y="278" width="452" height="46" fill="#E6F4EA" stroke="#15803D" stroke-width="2"/>
+      <text x="72" y="306" fill="#14532D" font-family="Consolas, monospace" font-size="13" font-weight="700">webapp-project/ (.git)</text>
+      <rect x="292" y="288" width="206" height="26" fill="#14532D"/>
+      <text x="304" y="305" fill="#FAF7F0" font-family="Consolas, monospace" font-size="11" font-weight="700">[PROTETTO - 0 FILE TOCCATI]</text>
+    </g>
+  </g>
+
+  <!-- Animated Flying File Cards -->
+  <g class="c-doc">
+    <rect x="58" y="220" width="352" height="42" fill="#FFFFFF" stroke="#141413" stroke-width="1.5"/>
+    <rect x="58" y="220" width="6" height="42" fill="#9E4F10"/>
+    <text x="74" y="246" fill="#141413" font-family="Consolas, monospace" font-size="13" font-weight="700">appunti_reti_2026.pdf</text>
+    <text x="336" y="245" fill="#5E5A53" font-family="Consolas, monospace" font-size="11">4.2 MB</text>
+  </g>
+
+  <g class="c-img">
+    <rect x="58" y="332" width="352" height="42" fill="#FFFFFF" stroke="#141413" stroke-width="1.5"/>
+    <rect x="58" y="332" width="6" height="42" fill="#1D4ED8"/>
+    <text x="74" y="358" fill="#141413" font-family="Consolas, monospace" font-size="13" font-weight="700">wireframe_dashboard.png</text>
+    <text x="336" y="357" fill="#5E5A53" font-family="Consolas, monospace" font-size="11">1.9 MB</text>
+  </g>
+
+  <g class="c-dup">
+    <rect x="58" y="392" width="352" height="42" fill="#FFFFFF" stroke="#E59838" stroke-width="1.5"/>
+    <rect x="58" y="392" width="6" height="42" fill="#E59838"/>
+    <text x="74" y="418" fill="#141413" font-family="Consolas, monospace" font-size="13" font-weight="700">appunti_reti (copia).pdf</text>
+    <text x="306" y="417" fill="#9E4F10" font-family="Consolas, monospace" font-size="11" font-weight="700">SHA-256 DUP</text>
+  </g>
+
+  <g class="c-zip">
+    <rect x="58" y="452" width="352" height="42" fill="#FFFFFF" stroke="#141413" stroke-width="1.5"/>
+    <rect x="58" y="452" width="6" height="42" fill="#57534E"/>
+    <text x="74" y="478" fill="#141413" font-family="Consolas, monospace" font-size="13" font-weight="700">backup_esame.zip</text>
+    <text x="330" y="477" fill="#5E5A53" font-family="Consolas, monospace" font-size="11">92.1 MB</text>
+  </g>
+
+  <!-- Scanner Sweep Line -->
+  <line class="beam" x1="42" y1="210" x2="528" y2="210" stroke="#E59838" stroke-width="4"/>
+
+  <!-- Bottom Live Explanation Bar -->
+  <rect x="40" y="544" width="1040" height="50" fill="#141413"/>
+  <text class="t1" x="60" y="575" fill="#FAF7F0" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">1/4  Downloads nel caos: PDF sparsi, duplicati e una cartella di codice (.git) mescolati insieme.</text>
+  <text class="t2" x="60" y="575" fill="#FAF7F0" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">2/4  Scansione in 50 ms: lo Scudo Verde blocca il progetto .git [PROTETTO] e mostra l'anteprima.</text>
+  <text class="t3" x="60" y="575" fill="#FAF7F0" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">3/4  Clic su "Applica": i file sciolti si ordinano per categoria mentre il progetto .git resta intatto!</text>
+  <text class="t4" x="60" y="575" fill="#FAF7F0" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">4/4  Clic su "Annulla (Undo)": ogni singolo file torna all'istante nella posizione iniziale.</text>
+
+  <!-- Animated Pointer & Click Ring -->
+  <g class="ptr">
+    <circle class="ring" cx="0" cy="0" r="14" stroke="#E59838" stroke-width="3" fill="none"/>
+    <polygon points="0,0 0,22 6,17 11,26 15,24 10,15 17,15" fill="#141413" stroke="#FFFFFF" stroke-width="1.5"/>
+  </g>
+</svg>

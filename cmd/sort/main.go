@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"sort-cli/internal/dedup"
+	"sort-cli/internal/gui"
 	"sort-cli/internal/metrics"
 	"sort-cli/internal/organizer"
 	"sort-cli/internal/scanner"
@@ -24,7 +25,7 @@ import (
 const (
 	appName    = "S.O.R.T."
 	appTagline = "Smart Organizer & Retrieval Toolkit"
-	appVersion = "1.0.0"
+	appVersion = "1.1.0"
 )
 
 func main() {
@@ -36,7 +37,7 @@ func main() {
 
 func run(args []string, stdout, stderr io.Writer) error {
 	if len(args) == 0 {
-		return runUI(nil, stdout, stderr)
+		return runGUI(nil, stdout, stderr)
 	}
 
 	switch args[0] {
@@ -46,6 +47,8 @@ func run(args []string, stdout, stderr io.Writer) error {
 	case "-v", "--version", "version":
 		printVersion(stdout)
 		return nil
+	case "gui", "studio":
+		return runGUI(args[1:], stdout, stderr)
 	case "scan":
 		return runScan(args[1:], stdout, stderr)
 	case "organize":
@@ -56,7 +59,7 @@ func run(args []string, stdout, stderr io.Writer) error {
 		return runSearch(args[1:], stdout, stderr)
 	case "undo":
 		return runUndo(args[1:], stdout, stderr)
-	case "ui":
+	case "ui", "tui":
 		return runUI(args[1:], stdout, stderr)
 	default:
 		printUsage(stderr)
@@ -137,6 +140,7 @@ func runOrganize(args []string, stdout, stderr io.Writer) error {
 	fs := newFlagSet("organize", stderr)
 	preset := fs.String("preset", organizer.PresetDownloadsClean, "Preset profile: downloads-clean | dev-safe | dedup-only")
 	apply := fs.Bool("apply", false, "Execute planned moves on disk (defaults to safe Dry-Run)")
+	topLevel := fs.Bool("top-level", false, "Organize only loose files in the root folder, preserving personal subfolders")
 	workers := fs.Int("workers", runtime.NumCPU(), "Worker pool size for scanning and deduplication")
 	jsonOut := fs.Bool("json", false, "Emit structured JSON plan/report")
 	syncMetrics := fs.Bool("sync-metrics", false, "Sync anonymous run telemetry to TIGER_DB_URL if configured")
@@ -159,8 +163,9 @@ func runOrganize(args []string, stdout, stderr io.Writer) error {
 	}
 
 	plan, err := organizer.BuildPlan(context.Background(), target, organizer.Options{
-		Preset:  *preset,
-		Workers: clampWorkers(*workers),
+		Preset:       *preset,
+		Workers:      clampWorkers(*workers),
+		TopLevelOnly: *topLevel,
 	})
 	if err != nil {
 		return err
@@ -454,6 +459,36 @@ func runUndo(args []string, stdout, stderr io.Writer) error {
 	return nil
 }
 
+func runGUI(args []string, stdout, stderr io.Writer) error {
+	fs := newFlagSet("gui", stderr)
+	port := fs.Int("port", 0, "Local port on 127.0.0.1 (0 selects an available port automatically)")
+	noOpen := fs.Bool("no-open", false, "Do not open desktop window automatically")
+
+	pos, err := parseFlexible(fs, args)
+	if err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return nil
+		}
+		return err
+	}
+
+	rawDir := ""
+	if len(pos) > 0 {
+		resolved, dirErr := resolveTargetDir(pos[0])
+		if dirErr != nil {
+			return dirErr
+		}
+		rawDir = resolved
+	}
+
+	return gui.Launch(gui.Options{
+		InitialDir:  rawDir,
+		Version:     appVersion,
+		OpenBrowser: !*noOpen,
+		Port:        *port,
+	}, stdout)
+}
+
 func runUI(args []string, stdout, stderr io.Writer) error {
 	fs := newFlagSet("ui", stderr)
 	pos, err := parseFlexible(fs, args)
@@ -586,7 +621,8 @@ USAGE
   sort [command] [flags] [path]
 
 COMMANDS
-  ui [path]                 Launch interactive terminal HUD (default when no command given)
+  gui [path]                Launch visual S.O.R.T. Desktop Studio window (default on double-click / no args)
+  ui  [path]                Launch interactive Terminal HUD (Bubble Tea TUI)
   scan [path]               Inspect directory, detect protected projects, preview telemetry
   organize [path]           Build Dry-Run organization plan (pass --apply to execute)
   dedup [path]              Find exact duplicates via size-first SHA-256 (pass --apply to quarantine)

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" fill="none">
+  <rect width="1200" height="390" fill="#F5F0E6"/>
+  <rect x="16" y="16" width="1168" height="358" fill="#FAF7F0" stroke="#CFC7B8" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="16" y="16" width="1168" height="58" fill="#141413"/>
+  <rect x="36" y="33" width="10" height="24" fill="#E59838"/>
+  <text x="58" y="51" fill="#F5F0E6" font-family="Consolas, monospace" font-size="18" font-weight="700">S.O.R.T. STUDIO // VISUAL WORKFLOW GUIDE (DESKTOP GUI &amp; CLI)</text>
+  <text x="930" y="50" fill="#E59838" font-family="Consolas, monospace" font-size="14" font-weight="700">ZERO TERMINAL REQUIRED</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="98" width="256" height="248" fill="#F5F0E6" stroke="#141413" stroke-width="1.5"/>
+  <rect x="40" y="98" width="44" height="34" fill="#9E4F10"/>
+  <text x="56" y="121" fill="#FAF7F0" font-family="Consolas, monospace" font-size="16" font-weight="700">01</text>
+  <text x="96" y="121" fill="#141413" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Apri &amp; Scegli Cartella</text>
+  <text x="56" y="156" fill="#3A3834" font-family="Segoe UI, sans-serif" font-size="13">Doppio clic su sort.exe apre</text>
+  <text x="56" y="175" fill="#3A3834" font-family="Segoe UI, sans-serif" font-size="13">la finestra grafica Studio.</text>
+  <rect x="56" y="198" width="105" height="28" fill="#141413"/>
+  <text x="70" y="217" fill="#FAF7F0" font-family="Consolas, monospace" font-size="12" font-weight="700">Downloads</text>
+  <rect x="169" y="198" width="95" height="28" fill="#EDE6D8" stroke="#CFC7B8"/>
+  <text x="186" y="217" fill="#141413" font-family="Consolas, monospace" font-size="12">Desktop</text>
+  <rect x="56" y="236" width="208" height="30" fill="#FAF7F0" stroke="#9E4F10"/>
+  <text x="72" y="256" fill="#9E4F10" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Sfoglia Cartelle Visuale...</text>
+  <text x="56" y="302" fill="#5E5A53" font-family="Segoe UI, sans-serif" font-size="12">Nessun comando da imparare:</text>
+  <text x="56" y="320" fill="#5E5A53" font-family="Segoe UI, sans-serif" font-size="12">tutto cliccabile fuori da CLI.</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M304 222 H326" stroke="#9E4F10" stroke-width="2.5"/>
+  <polygon points="326,216 336,222 326,228" fill="#9E4F10"/>
+
+  <!-- Step 2 -->
+  <rect x="344" y="98" width="256" height="248" fill="#F5F0E6" stroke="#141413" stroke-width="1.5"/>
+  <rect x="344" y="98" width="44" height="34" fill="#14532D"/>
+  <text x="360" y="121" fill="#FAF7F0" font-family="Consolas, monospace" font-size="16" font-weight="700">02</text>
+  <text x="400" y="121" fill="#141413" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Scudo Codice Attivo</text>
+  <text x="360" y="156" fill="#3A3834" font-family="Segoe UI, sans-serif" font-size="13">Project-Aware Guard isola in</text>
+  <text x="360" y="175" fill="#3A3834" font-family="Segoe UI, sans-serif" font-size="13">automatico i tuoi progetti:</text>
+  <rect x="360" y="196" width="224" height="38" fill="#E6F4EA" stroke="#15803D" stroke-width="1.5"/>
+  <text x="372" y="220" fill="#14532D" font-family="Consolas, monospace" font-size="12" font-weight="700">[PROTETTO] my-repo (.git)</text>
+  <rect x="360" y="244" width="224" height="38" fill="#E6F4EA" stroke="#15803D" stroke-width="1.5"/>
+  <text x="372" y="268" fill="#14532D" font-family="Consolas, monospace" font-size="12" font-weight="700">[PROTETTO] webapp (package.json)</text>
+  <text x="360" y="312" fill="#14532D" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">0 file di codice spostati o rotti.</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M608 222 H630" stroke="#9E4F10" stroke-width="2.5"/>
+  <polygon points="630,216 640,222 630,228" fill="#9E4F10"/>
+
+  <!-- Step 3 -->
+  <rect x="648" y="98" width="256" height="248" fill="#F5F0E6" stroke="#141413" stroke-width="1.5"/>
+  <rect x="648" y="98" width="44" height="34" fill="#9E4F10"/>
+  <text x="664" y="121" fill="#FAF7F0" font-family="Consolas, monospace" font-size="16" font-weight="700">03</text>
+  <text x="704" y="121" fill="#141413" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Anteprima &amp; Spunte</text>
+  <text x="664" y="156" fill="#3A3834" font-family="Segoe UI, sans-serif" font-size="13">Vedi prima dove andrà ogni file</text>
+  <text x="664" y="175" fill="#3A3834" font-family="Segoe UI, sans-serif" font-size="13">e scegli cosa includere:</text>
+  <rect x="664" y="196" width="224" height="28" fill="#FAF7F0" stroke="#CFC7B8"/>
+  <text x="674" y="215" fill="#141413" font-family="Consolas, monospace" font-size="11">[x] tesi.pdf -&gt; Documents/</text>
+  <rect x="664" y="230" width="224" height="28" fill="#FAF7F0" stroke="#CFC7B8"/>
+  <text x="674" y="249" fill="#141413" font-family="Consolas, monospace" font-size="11">[x] foto.png -&gt; Images/</text>
+  <rect x="664" y="264" width="224" height="28" fill="#FAF7F0" stroke="#CFC7B8"/>
+  <text x="674" y="283" fill="#9E4F10" font-family="Consolas, monospace" font-size="11">[x] copia.pdf -&gt; _Duplicates/</text>
+  <text x="664" y="318" fill="#5E5A53" font-family="Segoe UI, sans-serif" font-size="12">Nessuna sovrascrittura mai.</text>
+
+  <!-- Arrow 3->4 -->
+  <path d="M912 222 H934" stroke="#9E4F10" stroke-width="2.5"/>
+  <polygon points="934,216 944,222 934,228" fill="#9E4F10"/>
+
+  <!-- Step 4 -->
+  <rect x="952" y="98" width="210" height="248" fill="#F5F0E6" stroke="#141413" stroke-width="1.5"/>
+  <rect x="952" y="98" width="44" height="34" fill="#141413"/>
+  <text x="968" y="121" fill="#E59838" font-family="Consolas, monospace" font-size="16" font-weight="700">04</text>
+  <text x="1006" y="121" fill="#141413" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">1-Click &amp; Undo</text>
+  <rect x="968" y="156" width="178" height="38" fill="#9E4F10"/>
+  <text x="986" y="180" fill="#FAF7F0" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Applica Spostamenti</text>
+  <text x="968" y="222" fill="#3A3834" font-family="Segoe UI, sans-serif" font-size="12">Cambiato idea? Un clic</text>
+  <text x="968" y="240" fill="#3A3834" font-family="Segoe UI, sans-serif" font-size="12">ripristina ogni singolo file:</text>
+  <rect x="968" y="258" width="178" height="36" fill="#141413"/>
+  <text x="986" y="281" fill="#E59838" font-family="Consolas, monospace" font-size="12" font-weight="700">Undo Ultima Azione</text>
+  <text x="968" y="320" fill="#5E5A53" font-family="Consolas, monospace" font-size="11">.sort_history/journal.json</text>
+</svg>
